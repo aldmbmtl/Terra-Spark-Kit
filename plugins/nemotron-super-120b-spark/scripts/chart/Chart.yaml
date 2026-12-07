@@ -1,0 +1,5 @@
+apiVersion: v1
+name: nemotron-super-120b-spark
+icon: https://raw.githubusercontent.com/aldmbmtl/Terra-Spark-Kit/main/plugins/nemotron-super-120b-spark/assets/logo.png
+description: Embedded chart for Nemotron 3.5 Super VL 120B (vLLM DSpark)
+version: 0.1.0

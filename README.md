@@ -24,6 +24,7 @@ The one deliberate exception is the per-model `-unify` companion set (see [AGENT
 | ComfyUI (Spark) | Workload Template | AI | Node-graph image generation (SDXL/Flux) — GPU-exclusive workload, DGX-native container, models managed via the UI | [README](plugins/comfy-ui-spark/README.md) |
 | txt2kg (Spark) | Workload Template | AI | Text-to-knowledge-graph (Next.js + ArangoDB) backed by any kit model workload — CPU-only companion | [README](plugins/txt2kg-spark/README.md) |
 | Qwen3.8-27B (Spark) | Workload Template | AI | Qwen3.8-27B FP8 on plain vLLM, 256K context, 56Gi | [README](plugins/qwen3-8-27b-spark/README.md) |
+| Nemotron 3.5 Super VL 120B (Spark) | Workload Template | AI | 120B-A12B NVFP4 multimodal on vLLM with modelopt_mixed quantization — NVIDIA DGX Spark config | [README](plugins/nemotron-super-120b-spark/README.md) /
 | Nemotron-H 56B Base (Spark) | Workload Template | AI | 56B hybrid Mamba-2 + 10 attention layers (Nemotron-H) on plain vLLM with load-time dynamic FP8, 8K context — research-only license | [README](plugins/nemotron-h-56b-spark/README.md) |
 | Nemotron 3.5 Lightning Unify | Workload Template (no pod) | AI | Service + optional Ingress/NodePort/LoadBalancer front-end for the running `nemotron-spark` model | [README](plugins/nemotron-unify/README.md) |
 | Nemotron Coding Unify | Workload Template (no pod) | AI | Service + optional Ingress/NodePort/LoadBalancer front-end for the running `nemotron-coding-spark` model | [README](plugins/nemotron-coding-unify/README.md) |
@@ -39,7 +40,7 @@ Bundles: [Spark LLM Stack](bundles/spark-llm.yaml) — all **eight** model workl
 The eight `-unify` front-ends are deliberately **not** bundled: launch one manually after its model.
 
 Every **model** workload is a plain-vLLM StatefulSet with a footprint-derived unified-memory budget
-(memory request = limit per model: 48Gi Lightning/Nano, 56Gi Qwen3.8-27B, 72Gi Qwen3.6/Nemotron-H-56B, 88Gi Qwen3/Super-49B; util 0.40–0.70),
+(memory request = limit per model: 48Gi Lightning/Nano, 56Gi Qwen3.8-27B, 72Gi Qwen3.6/Nemotron-H-56B, 88Gi Qwen3/Super-49B, 88Gi Nemotron-120B-A12B; util 0.40–0.70),
 served under the platform `/plugin/<name>` prefix via an in-pod nginx prefix-stripping sidecar. Each
 model sidecar also carries a generic `/plugin/unify/` route, which the per-model `-unify` companions
 front (Service + optional Ingress — no pod of their own).

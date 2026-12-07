@@ -1,0 +1,12 @@
+resource_id: nemotron-super-120b-spark
+name: Nemotron 3.5 Super VL 120B (Spark)
+icon: https://raw.githubusercontent.com/aldmbmtl/Terra-Spark-Kit/main/plugins/nemotron-super-120b-spark/assets/logo.png
+description: Pre-configured NVIDIA Nemotron 3.5 Super VL 120B-A12B-NVFP4 (NVFP4) on vLLM with DSpark speculative decoding — NVIDIA's published DGX Spark configuration.
+category: AI
+tags:
+  - llm
+  - inference
+  - nemotron
+  - spark
+  - cluster-level
+fields: []

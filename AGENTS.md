@@ -107,6 +107,7 @@ resource overhead.
   | qwen3-6-spark | 131072 | 4 | ~35GB | ~21.5GB | ~64GB | 72Gi | 0.55 (70GB) |
   | nemotron-super-49b-spark | 32768 | 4 | ~50GB | ~21.5GB | ~79GB | 88Gi | 0.65 (83GB) |
   | nemotron-h-56b-spark | 8192 | 4 | ~52.5GB (dynamic FP8) | ~1GB | ~66GB | 72Gi | 0.55 (70GB) |
+| nemotron-super-120b-spark | 131072 | 2 | ~65GB | ~21GB | ~70GB | 88Gi | 0.55 (70GB)|
 
   Container OOM (restart) instead of host OOM (node crash). 64K ctx × 4 seqs for super-49b would be
   ~101GB — does not fit; qwen3 at 4 seqs (~94GB) also exceeds the clean budget, hence seqs=2.
@@ -131,7 +132,7 @@ resource overhead.
   FP8-pretrained (arXiv 2504.03624). Base/completion model (no chat template), research-only license
   (flagged in README). First boot is slow: 104.9Gi download + 56B-param load-time quant → startup
   probe threshold 300 (50 min).
-- **Model ingresses are PUBLIC by design** (no Hubble auth; user decision). The eight `-spark`
+- **Model ingresses are PUBLIC by design** (no Hubble auth; user decision). The nine `-spark`
   model workload ingresses ship hardcoded public — no auth-url annotation. The generic
   `template/workload` scaffold keeps its `publicAccess` toggle for non-model workloads. Host +
   `/plugin/<name>` prefix + 600s timeouts still required (Rule 6).

@@ -1,7 +1,7 @@
 resource_id: spark-llm
 name: Spark LLM Stack
 icon: https://raw.githubusercontent.com/aldmbmtl/Terra-Spark-Kit/main/bundles/assets/spark-icon.png
-description: Local LLM stack for the DGX Spark — eight pre-configured plain-vLLM model workloads (Nemotron 3.5 Lightning, Nemotron 3 Nano, Qwen3-30B-A3B, Qwen3.6-35B-A3B, Nemotron Super 49B, Qwen3.8-27B, Nemotron Coding, Nemotron-H 56B), each with tuned unified-memory budgets and prefix-stripping ingress.
+description: Local LLM stack for the DGX Spark — nine pre-configured plain-vLLM model workloads (Nemotron 3.5 Lightning, Nemotron 3 Nano, Qwen3-30B-A3B, Qwen3.6-35B-A3B, Nemotron Super 49B, Qwen3.8-27B, Nemotron Coding, Nemotron-H 56B, Nemotron 3.5 Super VL 120B), each with tuned unified-memory budgets and prefix-stripping ingress.
 category: Bundle
 tags:
   - spark
@@ -26,3 +26,5 @@ plugins:
     name: nemotron-coding-spark
   - plugin: Nemotron-H 56B (Spark)
     name: nemotron-h-56b-spark
+  - plugin: Nemotron 3.5 Super VL 120B (Spark)
+    name: nemotron-super-120b-spark
