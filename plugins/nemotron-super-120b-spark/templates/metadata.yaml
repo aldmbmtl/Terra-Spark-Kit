@@ -21,10 +21,10 @@ data:
       required: false
       default: "model"
     - name: cpu
-      description: "CPU cores for the vLLM worker (request = limit). Default 2 — heavy prefill may want 4"
+      description: "CPU cores for the vLLM worker (request = limit). Default 4 — heavy prefill may want more"
       type: string
       required: false
-      default: "2"
+      default: "4"
     - name: memory
       description: "Memory request = limit (Guaranteed QoS), footprint-derived (weights + KV pool + overhead). Lowering risks container OOM under load; raising reduces node headroom."
       type: string

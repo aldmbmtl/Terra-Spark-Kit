@@ -6,7 +6,7 @@ icon: "https://raw.githubusercontent.com/aldmbmtl/Terra-Spark-Kit/main/plugins/n
 served_model_name: "model"
 user:
 group:
-cpu: "2"
+cpu: "4"
 memory: "88Gi"
 cpuLimit: null
 memoryLimit: null
