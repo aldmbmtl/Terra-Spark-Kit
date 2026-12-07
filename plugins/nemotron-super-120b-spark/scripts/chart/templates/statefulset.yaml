@@ -65,9 +65,9 @@ spec:
             - --gpu-memory-utilization
             - {{ .Values.gpu_memory_utilization | quote }}
             - --max-model-len
-            - {{ .Values.max_model_len | default 131072 | quote }}
+            - {{ .Values.max_model_len | default 262144 | quote }}
             - --max-num-seqs
-            - {{ .Values.max_num_seqs | default 2 | quote }}
+            - {{ .Values.max_num_seqs | default 1 | quote }}
           ports:
             - name: http
               containerPort: 8000
